@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+</head>
+<body>
+  <form method="post" action="http://localhost:89/login">
+    <label for="username">Username:</label>
+    <input id="username" name="username" type="text" required>
+    <label for="password">Password:</label>
+    <input id="password" name="password" type="password" required>
+    <button type="submit">Login</button>
+  </form>
+  <script>
+    document.forms[0].onsubmit = async (e) => {
+      e.preventDefault();
+      const data = {
+        username: document.getElementById('username').value,
+        password: document.getElementById('password').value
+      };
+      const res = await fetch(document.forms[0].action, {
+        method: 'post',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (res.status !== 201) {
+        alert('Invalid username and/or password');
+      } else {
+        const json = await res.json();
+        const secretRes = await fetch('http://localhost:89/', {
+          headers: {
+            'Content-Type': 'application/json',
+            'authorization': 'bearer ' + json.token
+          }
+        });
+        const result = await secretRes.json();
+        alert('The secret data is: ' + result.data);
+      }
+    };
+  </script>
+</body>
+</html>

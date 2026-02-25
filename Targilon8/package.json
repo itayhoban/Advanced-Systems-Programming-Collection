@@ -1,0 +1,20 @@
+{
+  "name": "mvc",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "SET NODE_ENV=local && node app.js",
+    "test": "SET NODE_ENV=test && node app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "body-parser": "^1.20.3",
+    "cors": "^2.8.5",
+    "custom-env": "^2.0.6",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.2"
+  }
+}

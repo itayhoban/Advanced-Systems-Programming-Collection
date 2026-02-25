@@ -1,0 +1,31 @@
+button {
+    background-color: #008000;
+    color: #FFFFFF;
+    font-size: 20pt;
+    margin: 10px;
+    border: 2px solid #FFFFFF;
+    border-radius: 12px;
+    padding: 10px 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.green-bg {
+    background: linear-gradient(135deg, #00FF00, #006400);
+}
+#danger-btn {
+    background: linear-gradient(135deg, #FF0000, #8B0000);
+    box-shadow: 0px 0px 10px #FF0000;
+    animation: pulse 1.5s infinite;
+}
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+}
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0px 0px 10px #FF0000;
+    }
+    50% {
+        box-shadow: 0px 0px 20px #FF4500;
+    }
+}

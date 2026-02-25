@@ -1,0 +1,12 @@
+version: '3.9'
+
+services:
+  gtest:
+    build:
+      context: ./cpp
+      dockerfile: Dockerfile
+
+  python:
+    build:
+      context: ./py
+      dockerfile: Dockerfile

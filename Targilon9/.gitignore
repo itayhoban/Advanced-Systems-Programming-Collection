@@ -1,0 +1,13 @@
+# Ignore the node_modules directory
+streaming/node_modules/
+
+# Ignore dependency management files
+package-lock.json
+package.json
+
+# Ignore video file
+
+streaming/public/video.mp4
+streaming/public/video_360.mp4
+streaming/public/video_480.mp4
+streaming/public/video_720.mp4
